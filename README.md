@@ -1,4 +1,4 @@
-# CryptoCurrent
+# cryptoCurrent
 
 **Market intelligence, at a glance.** CryptoCurrent is a responsive crypto-market workspace with live prices, historical charts, USD/PKR conversion, shareable filters, and a browser-local paper-trading ledger.
 
