@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0e11">
+    <meta name="description" content="Live crypto markets and a private paper portfolio.">
+    <title>CryptoCurrent — Market intelligence, at a glance</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CryptoCurrent home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>CRYPTOCURRENT</strong><small>Market intelligence, at a glance.</small></span>
+      </a>
+      <nav class="tabs" aria-label="Dashboard sections">
+        <button class="tab active" data-view="markets">Markets</button>
+        <button class="tab" data-view="portfolio">Paper portfolio <span id="trade-count" class="count">0</span></button>
+      </nav>
+      <div class="top-actions">
+        <div class="segmented" aria-label="Display currency">
+          <button data-currency="USD" class="selected">USD</button>
+          <button data-currency="PKR">PKR</button>
+        </div>
+        <button id="theme-toggle" class="icon-button" aria-label="Toggle theme" title="Toggle theme">☼</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> MARKET OVERVIEW</p>
+          <h1>Digital assets, <em>in focus.</em></h1>
+          <p class="subhead">A clearer view of the market. Live prices, real trends, zero noise.</p>
+        </div>
+        <div class="market-stats">
+          <div class="stat"><span>Tracked assets</span><strong id="asset-count">—</strong></div>
+          <div class="stat"><span>USD / PKR</span><strong id="fx-rate">Loading…</strong></div>
+          <div class="stat"><span>Data source</span><strong id="provider-name">Connecting</strong></div>
+        </div>
+      </section>
+
+      <section id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></section>
+
+      <section id="markets-view" class="view">
+        <section class="chart-card panel">
+          <div class="chart-heading">
+            <div class="selected-coin">
+              <span id="detail-icon" class="coin-icon big">₿</span>
+              <div><p class="eyebrow">ASSET SPOTLIGHT</p><h2 id="detail-name">Bitcoin <small>BTC</small></h2></div>
+            </div>
+            <div class="detail-price"><strong id="detail-price">—</strong><span id="detail-change">Choose an asset</span></div>
+            <div class="range-switch" aria-label="Chart range">
+              <button data-range="1">24H</button><button data-range="7" class="selected">7D</button><button data-range="30">30D</button>
+            </div>
+          </div>
+          <div id="chart" class="chart" aria-label="Historical price chart"></div>
+        </section>
+
+        <div class="toolbar">
+          <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search name, symbol, or ticker…" aria-label="Search market"></div>
+          <div class="filters" role="group" aria-label="Market filters">
+            <button data-filter="all" class="selected">All assets</button>
+            <button data-filter="watchlist">Watchlist <span id="watch-count">0</span></button>
+            <button data-filter="gainers">Gainers</button>
+            <button data-filter="losers">Losers</button>
+          </div>
+          <label class="sort-label">Sort by
+            <select id="sort">
+              <option value="rank">Market cap</option><option value="price">Price</option><option value="change24h">24h change</option><option value="volume">Volume</option>
+            </select>
+          </label>
+        </div>
+        <section class="table-card panel">
+          <div class="table-title"><div><h2>Crypto market</h2><p>Live prices and 24-hour performance</p></div><span class="refresh" id="last-updated">Updating…</span></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th class="rank-col">#</th><th>Asset</th><th>Price</th><th>24h</th><th>Market cap</th><th>7d trend</th><th aria-label="Actions"></th></tr></thead>
+              <tbody id="market-rows"><tr><td colspan="7" class="empty">Loading live market data…</td></tr></tbody>
+            </table>
+          </div>
+          <p id="empty-results" class="empty hidden">No assets match your filters.</p>
+        </section>
+      </section>
+
+      <section id="portfolio-view" class="view hidden">
+        <div class="portfolio-heading"><div><p class="eyebrow">PAPER TRADING</p><h2>Your practice portfolio</h2><p>Simulated trades stay on this device only.</p></div><button id="clear-ledger" class="quiet-button">Clear ledger</button></div>
+        <div class="portfolio-stats">
+          <article class="panel"><span>Total value</span><strong id="portfolio-value">$0.00</strong></article>
+          <article class="panel"><span>Unrealized P&amp;L</span><strong id="portfolio-pnl">$0.00</strong></article>
+          <article class="panel"><span>Open positions</span><strong id="position-count">0</strong></article>
+        </div>
+        <section class="panel holdings-card">
+          <div class="table-title"><div><h2>Holdings</h2><p>Position size and live performance</p></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Asset</th><th>Holdings</th><th>Avg. entry</th><th>Value</th><th>Weight</th><th>Unrealized P&amp;L</th><th></th></tr></thead><tbody id="holdings-rows"></tbody></table></div>
+          <p id="empty-holdings" class="empty">No open holdings yet. Use Buy on an asset to add your first paper trade.</p>
+        </section>
+        <section class="panel ledger-card">
+          <div class="table-title"><div><h2>Trade ledger</h2><p>Every simulated buy and sell, stored locally</p></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Side</th><th>Asset</th><th>Quantity</th><th>Price</th><th>Time</th></tr></thead><tbody id="ledger-rows"></tbody></table></div>
+          <p id="empty-ledger" class="empty">Your trades will appear here.</p>
+        </section>
+      </section>
+      <footer><span>© <span id="year"></span> CryptoCurrent</span><span>Prices are informational. Paper trades are simulated.</span></footer>
+    </main>
+
+    <dialog id="trade-dialog">
+      <form id="trade-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">PAPER TRADE</p><h2 id="trade-title">Buy asset</h2></div><button type="button" class="close-button" aria-label="Close">×</button></div>
+        <p id="trade-coin" class="trade-asset"></p>
+        <label class="field-label" for="trade-quantity">Quantity</label>
+        <input id="trade-quantity" type="number" step="any" min="0" placeholder="0.00" required>
+        <p id="trade-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions"><button type="button" class="button secondary close-button">Cancel</button><button type="submit" class="button primary" id="trade-submit">Confirm buy</button></div>
+      </form>
+    </dialog>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

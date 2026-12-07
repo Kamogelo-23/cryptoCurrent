@@ -1,0 +1,561 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper Portfolio — CryptoCurrent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'teal-accent': '#2DD4BF',
+        'deep-navy': '#0B0E11',
+        'navy-surface': '#181A20',
+        'gain': '#10B981',
+        'on-gain': '#002113',
+        'gain-container': '#003824',
+        'on-gain-container': '#6FFBBE',
+        'loss': '#F43F5E',
+        'on-loss': '#1E1E1E',
+        'loss-container': '#40000D',
+        'on-loss-container': '#FFB2B7',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'light-primary': '#006B5F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B5FFF1',
+        'light-on-primary-container': '#00201C',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0B0E11',
+        'light-on-surface-variant': '#474D57',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#00201C',
+        'dark-primary-container': '#0F2E2A',
+        'dark-on-primary-container': '#62FAE3',
+        'dark-surface': '#0B0E11',
+        'dark-surface-container-low': '#12161C',
+        'dark-surface-container': '#181A20',
+        'dark-surface-container-high': '#1E2329',
+        'dark-on-surface': '#EAECEF',
+        'dark-on-surface-variant': '#848E9C',
+        'dark-outline': '#3B424D',
+        'dark-outline-variant': '#2B3139',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+
+        <!-- Back Link + Wordmark -->
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+          <a href="../crypto-current-dashboard/CryptoCurrentDashboard.html" aria-label="Back to Markets" class="inline-flex items-center gap-gutter-xs px-2 sm:px-gutter-sm py-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-teal-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md hidden sm:inline">Markets</span>
+          </a>
+
+          <a href="../crypto-current-dashboard/CryptoCurrentDashboard.html" class="inline-flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded-sm">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded bg-light-primary-container dark:bg-dark-primary-container border border-teal-accent flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary">candlestick_chart</span>
+            </span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md tracking-tight shrink-0">
+              <span class="font-normal text-light-on-surface dark:text-dark-on-surface">Crypto</span><span class="font-semibold text-light-primary dark:text-teal-accent">Current</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Currency & Theme Toggles -->
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          <!-- COMPONENT: toggle-label -->
+          <div data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" role="group" aria-label="Display currency" class="inline-flex items-center p-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" data-currency-btn="USD" aria-pressed="true" class="px-2.5 sm:px-gutter-md py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span data-design-text-token="label-md" class="font-label text-label-md">USD</span>
+            </button>
+            <button type="button" data-currency-btn="PKR" aria-pressed="false" class="px-2.5 sm:px-gutter-md py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span data-design-text-token="label-md" class="font-label text-label-md">PKR</span>
+            </button>
+          </div>
+
+          <!-- COMPONENT: toggle-standard -->
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" data-theme-toggle role="switch" aria-checked="true" aria-label="Toggle dark or light theme" class="inline-flex items-center gap-gutter-xs px-2.5 sm:px-gutter-md py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-teal-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-teal-accent" data-theme-icon aria-hidden="true">dark_mode</span>
+            <span data-design-text-token="label-md" data-theme-label class="font-label text-label-md hidden sm:inline">Dark</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Page Heading -->
+      <section aria-label="Portfolio header" class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Paper Portfolio</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Track simulated crypto positions, unrealized returns, and logged executions.</p>
+      </section>
+
+      <!-- Summary Cards (Total Value, Unrealized P&L %, Number of Holdings) -->
+      <section aria-label="Portfolio summary" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+        <div class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Value</span>
+            <span class="material-symbols-outlined text-title-md text-teal-accent" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="summary-total-value" data-design-text-token="headline-lg" class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">$142,845.30</span>
+            <span id="summary-cost-basis" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cost basis: $125,000.00</span>
+          </div>
+        </div>
+
+        <div class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Unrealized P&amp;L %</span>
+            <span class="material-symbols-outlined text-title-md text-gain" aria-hidden="true">trending_up</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="summary-pnl-pct" data-design-text-token="headline-lg" class="font-mono text-headline-lg tabular-nums text-gain">+14.28%</span>
+            </div>
+            <span id="summary-pnl-abs" data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">+$17,845.30 unrealized</span>
+          </div>
+        </div>
+
+        <div class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Holdings</span>
+            <span class="material-symbols-outlined text-title-md text-teal-accent" aria-hidden="true">layers</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="summary-holdings-count" data-design-text-token="headline-lg" class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">5</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active paper positions</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Grid: Holdings + Trade History (left) | Log Trade Form (right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Holdings Table & Trade History -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg min-w-0">
+
+          <!-- Holdings Table -->
+          <section aria-label="Current holdings" class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Holdings</h2>
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <table class="w-full min-w-[640px] border-collapse text-left">
+                <thead class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <tr>
+                    <th scope="col" class="py-3 pl-4 pr-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Coin</span>
+                    </th>
+                    <th scope="col" class="py-3 px-3 text-right font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Qty</span>
+                    </th>
+                    <th scope="col" class="py-3 px-3 text-right font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Avg Entry</span>
+                    </th>
+                    <th scope="col" class="py-3 px-3 text-right font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Current Price</span>
+                    </th>
+                    <th scope="col" class="py-3 px-3 text-right font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Weight %</span>
+                    </th>
+                    <th scope="col" class="py-3 pl-3 pr-4 text-right font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span data-design-text-token="label-md" class="font-label text-label-md">P&amp;L %</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="holdings-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <!-- Populated by script -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Trade History List -->
+          <section aria-label="Trade history" class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Trade History</h2>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant" id="trade-history-list">
+              <!-- Populated by script -->
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right Column: Log Trade Form -->
+        <aside aria-label="Log paper trade" class="lg:col-span-4 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Log Trade</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-teal-accent">Paper Mode</span>
+          </div>
+
+          <form id="log-trade-form" class="flex flex-col gap-gutter-md">
+            <!-- Coin Select -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="trade-coin" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Coin</span>
+              </label>
+              <div class="relative">
+                <select id="trade-coin" class="appearance-none w-full pl-3 pr-9 py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-body-md font-body text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-teal-accent focus:ring-1 focus:ring-teal-accent">
+                  <option value="BTC">Bitcoin (BTC)</option>
+                  <option value="ETH">Ethereum (ETH)</option>
+                  <option value="SOL">Solana (SOL)</option>
+                  <option value="LINK">Chainlink (LINK)</option>
+                  <option value="AVAX">Avalanche (AVAX)</option>
+                  <option value="XRP">XRP (XRP)</option>
+                  <option value="BNB">BNB (BNB)</option>
+                  <option value="ADA">Cardano (ADA)</option>
+                </select>
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">expand_more</span>
+              </div>
+            </div>
+
+            <!-- Buy / Sell Toggle -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Side</span>
+              <div role="group" aria-label="Trade side" class="grid grid-cols-2 gap-gutter-xs p-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <button type="button" data-side-btn="BUY" aria-pressed="true" class="py-1.5 rounded-sm bg-gain-container text-on-gain-container font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Buy</span>
+                </button>
+                <button type="button" data-side-btn="SELL" aria-pressed="false" class="py-1.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Sell</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quantity -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="trade-qty" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Quantity</span>
+              </label>
+              <input id="trade-qty" type="number" step="any" min="0.0001" value="0.25" required class="w-full px-3 py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-teal-accent focus:ring-1 focus:ring-teal-accent">
+            </div>
+
+            <!-- Execution Price (USD) -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="trade-price" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Price (USD)</span>
+              </label>
+              <input id="trade-price" type="number" step="any" min="0.0001" value="96420.50" required class="w-full px-3 py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-teal-accent focus:ring-1 focus:ring-teal-accent">
+            </div>
+
+            <!-- Submit Button -->
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Record Paper Trade</span>
+            </button>
+          </form>
+        </aside>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var PKR_RATE = 278.45;
+      var state = {
+        currency: 'USD',
+        side: 'BUY'
+      };
+
+      var marketMeta = {
+        BTC:  { name: 'Bitcoin',   badge: '₿', brandBg: '#F7931A', brandFg: '#FFFFFF', currentUsd: 96420.50 },
+        ETH:  { name: 'Ethereum',  badge: 'Ξ', brandBg: '#627EEA', brandFg: '#FFFFFF', currentUsd:  3418.75 },
+        SOL:  { name: 'Solana',    badge: 'S', brandBg: '#9945FF', brandFg: '#FFFFFF', currentUsd:   214.65 },
+        LINK: { name: 'Chainlink', badge: 'L', brandBg: '#375BD2', brandFg: '#FFFFFF', currentUsd:    23.64 },
+        AVAX: { name: 'Avalanche', badge: 'A', brandBg: '#E84142', brandFg: '#FFFFFF', currentUsd:    41.80 },
+        XRP:  { name: 'XRP',       badge: 'X', brandBg: '#008CFF', brandFg: '#FFFFFF', currentUsd:     2.41 },
+        BNB:  { name: 'BNB',       badge: 'B', brandBg: '#F3BA2F', brandFg: '#0B1F33', currentUsd:   684.20 },
+        ADA:  { name: 'Cardano',   badge: '₳', brandBg: '#0033AD', brandFg: '#FFFFFF', currentUsd:    0.945 }
+      };
+
+      var holdings = [
+        { symbol: 'BTC',  qty:   0.85, avgEntryUsd: 82400.00 },
+        { symbol: 'ETH',  qty:  10.50, avgEntryUsd:  2980.00 },
+        { symbol: 'SOL',  qty:  85.00, avgEntryUsd:   172.40 },
+        { symbol: 'LINK', qty: 320.00, avgEntryUsd:    18.90 },
+        { symbol: 'AVAX', qty: 120.00, avgEntryUsd:    44.50 }
+      ];
+
+      var trades = [
+        { side: 'BUY',  symbol: 'BTC',  qty:   0.35, priceUsd: 89200.00, time: 'Today, 06:42' },
+        { side: 'BUY',  symbol: 'SOL',  qty:  45.00, priceUsd:   184.50, time: 'Yesterday, 19:15' },
+        { side: 'SELL', symbol: 'ETH',  qty:   2.50, priceUsd:  3390.00, time: 'Nov 30, 14:20' },
+        { side: 'BUY',  symbol: 'LINK', qty: 320.00, priceUsd:    18.90, time: 'Nov 28, 11:05' },
+        { side: 'BUY',  symbol: 'AVAX', qty: 120.00, priceUsd:    44.50, time: 'Nov 25, 09:30' }
+      ];
+
+      function formatMoney(usdVal) {
+        var val = state.currency === 'PKR' ? usdVal * PKR_RATE : usdVal;
+        var prefix = state.currency === 'PKR' ? 'Rs ' : '$';
+        if (Math.abs(val) >= 1000) {
+          return prefix + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        return prefix + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function renderAll() {
+        var totalValueUsd = 0;
+        var totalCostUsd = 0;
+
+        holdings.forEach(function (h) {
+          var meta = marketMeta[h.symbol];
+          totalValueUsd += h.qty * meta.currentUsd;
+          totalCostUsd += h.qty * h.avgEntryUsd;
+        });
+
+        var pnlUsd = totalValueUsd - totalCostUsd;
+        var pnlPct = totalCostUsd > 0 ? (pnlUsd / totalCostUsd) * 100 : 0;
+        var isOverallGain = pnlUsd >= 0;
+
+        document.getElementById('summary-total-value').textContent = formatMoney(totalValueUsd);
+        document.getElementById('summary-cost-basis').textContent = 'Cost basis: ' + formatMoney(totalCostUsd);
+        var pnlPctEl = document.getElementById('summary-pnl-pct');
+        pnlPctEl.textContent = (isOverallGain ? '+' : '') + pnlPct.toFixed(2) + '%';
+        pnlPctEl.className = 'font-mono text-headline-lg tabular-nums ' + (isOverallGain ? 'text-gain' : 'text-loss');
+        document.getElementById('summary-pnl-abs').textContent = (isOverallGain ? '+' : '-') + formatMoney(Math.abs(pnlUsd)) + ' unrealized';
+        document.getElementById('summary-holdings-count').textContent = String(holdings.length);
+
+        var tbody = document.getElementById('holdings-tbody');
+        tbody.innerHTML = holdings.map(function (h) {
+          var meta = marketMeta[h.symbol];
+          var valUsd = h.qty * meta.currentUsd;
+          var weightPct = totalValueUsd > 0 ? (valUsd / totalValueUsd) * 100 : 0;
+          var rowPnlPct = h.avgEntryUsd > 0 ? ((meta.currentUsd - h.avgEntryUsd) / h.avgEntryUsd) * 100 : 0;
+          var isGain = rowPnlPct >= 0;
+          var pillClass = isGain ? 'bg-gain-container text-on-gain-container' : 'bg-loss-container text-on-loss-container';
+
+          return '<tr class="hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">' +
+            '<td class="py-3 pl-4 pr-3">' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<svg width="28" height="28" viewBox="0 0 28 28" class="w-7 h-7 shrink-0" aria-hidden="true">' +
+                  '<circle cx="14" cy="14" r="14" fill="' + meta.brandBg + '" />' +
+                  '<text x="14" y="18.5" text-anchor="middle" fill="' + meta.brandFg + '" font-family="Mulish, sans-serif" font-size="13" font-weight="700">' + meta.badge + '</text>' +
+                '</svg>' +
+                '<div class="flex items-baseline gap-gutter-xs whitespace-nowrap">' +
+                  '<span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + meta.name + '</span>' +
+                  '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + h.symbol + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">' +
+              '<span data-design-text-token="mono-md">' + h.qty.toLocaleString('en-US', { maximumFractionDigits: 4 }) + '</span>' +
+            '</td>' +
+            '<td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' +
+              '<span data-design-text-token="mono-md">' + formatMoney(h.avgEntryUsd) + '</span>' +
+            '</td>' +
+            '<td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">' +
+              '<span data-design-text-token="mono-md">' + formatMoney(meta.currentUsd) + '</span>' +
+            '</td>' +
+            '<td class="py-3 px-3 text-right font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">' +
+              '<span data-design-text-token="mono-sm">' + weightPct.toFixed(1) + '%</span>' +
+            '</td>' +
+            '<td class="py-3 pl-3 pr-4 text-right font-mono text-mono-sm tabular-nums">' +
+              '<span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-full ' + pillClass + '">' + (isGain ? '+' : '') + rowPnlPct.toFixed(2) + '%</span>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        var historyList = document.getElementById('trade-history-list');
+        historyList.innerHTML = trades.map(function (t) {
+          var meta = marketMeta[t.symbol];
+          var isBuy = t.side === 'BUY';
+          var sideBadge = isBuy ? 'bg-gain-container text-on-gain-container' : 'bg-loss-container text-on-loss-container';
+
+          return '<div class="px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-sm">' +
+            '<div class="flex items-center gap-gutter-sm">' +
+              '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded ' + sideBadge + '">' + t.side + '</span>' +
+              '<span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + t.qty + ' ' + t.symbol + '</span>' +
+              '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + meta.name + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-md">' +
+              '<span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">@ ' + formatMoney(t.priceUsd) + '</span>' +
+              '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + t.time + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // Coin Select auto-fills current price
+      var coinSelect = document.getElementById('trade-coin');
+      var priceInput = document.getElementById('trade-price');
+      coinSelect.addEventListener('change', function () {
+        var meta = marketMeta[coinSelect.value];
+        if (meta) priceInput.value = meta.currentUsd;
+      });
+
+      // Side Buttons (Buy / Sell)
+      var sideBtns = document.querySelectorAll('[data-side-btn]');
+      sideBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.side = btn.getAttribute('data-side-btn');
+          sideBtns.forEach(function (other) {
+            var isSel = other === btn;
+            other.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            if (isSel) {
+              other.className = 'py-1.5 rounded-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent ' +
+                (state.side === 'BUY' ? 'bg-gain-container text-on-gain-container' : 'bg-loss-container text-on-loss-container');
+            } else {
+              other.className = 'py-1.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent';
+            }
+          });
+        });
+      });
+
+      // Log Trade Form Submit
+      document.getElementById('log-trade-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var sym = coinSelect.value;
+        var qty = parseFloat(document.getElementById('trade-qty').value);
+        var price = parseFloat(priceInput.value);
+        if (!qty || qty <= 0 || !price || price <= 0) return;
+
+        var existing = null;
+        for (var i = 0; i < holdings.length; i++) {
+          if (holdings[i].symbol === sym) {
+            existing = holdings[i];
+            break;
+          }
+        }
+
+        if (state.side === 'BUY') {
+          if (existing) {
+            var newQty = existing.qty + qty;
+            existing.avgEntryUsd = ((existing.qty * existing.avgEntryUsd) + (qty * price)) / newQty;
+            existing.qty = newQty;
+          } else {
+            holdings.push({ symbol: sym, qty: qty, avgEntryUsd: price });
+          }
+        } else if (existing) {
+          existing.qty = Math.max(0, existing.qty - qty);
+          if (existing.qty === 0) {
+            holdings = holdings.filter(function (h) { return h.symbol !== sym; });
+          }
+        }
+
+        trades.unshift({ side: state.side, symbol: sym, qty: qty, priceUsd: price, time: 'Just now' });
+        renderAll();
+      });
+
+      // Currency Toggle (USD / PKR)
+      var activeCurrClasses = 'px-2.5 sm:px-gutter-md py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent';
+      var inactiveCurrClasses = 'px-2.5 sm:px-gutter-md py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent';
+
+      var currencyButtons = document.querySelectorAll('[data-currency-btn]');
+      currencyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.currency = btn.getAttribute('data-currency-btn');
+          currencyButtons.forEach(function (other) {
+            var isSelected = other.getAttribute('data-currency-btn') === state.currency;
+            other.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            other.className = isSelected ? activeCurrClasses : inactiveCurrClasses;
+          });
+          renderAll();
+        });
+      });
+
+      // Dark / Light Theme Toggle
+      var themeToggles = document.querySelectorAll('[data-theme-toggle]');
+      themeToggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          themeToggles.forEach(function (t) {
+            t.setAttribute('aria-checked', isDark ? 'true' : 'false');
+            var icon = t.querySelector('[data-theme-icon]');
+            var label = t.querySelector('[data-theme-label]');
+            if (icon) icon.textContent = isDark ? 'dark_mode' : 'light_mode';
+            if (label) label.textContent = isDark ? 'Dark' : 'Light';
+          });
+        });
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

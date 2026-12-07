@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoCurrent — Live Crypto &amp; Currency Market Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'teal-accent': '#2DD4BF',
+        'deep-navy': '#0B0E11',
+        'navy-surface': '#181A20',
+        'gain': '#10B981',
+        'on-gain': '#002113',
+        'gain-container': '#003824',
+        'on-gain-container': '#6FFBBE',
+        'loss': '#F43F5E',
+        'on-loss': '#1E1E1E',
+        'loss-container': '#40000D',
+        'on-loss-container': '#FFB2B7',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'light-primary': '#006B5F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B5FFF1',
+        'light-on-primary-container': '#00201C',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0B0E11',
+        'light-on-surface-variant': '#474D57',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#2DD4BF',
+        'dark-on-primary': '#00201C',
+        'dark-primary-container': '#0F2E2A',
+        'dark-on-primary-container': '#62FAE3',
+        'dark-surface': '#0B0E11',
+        'dark-surface-container-low': '#12161C',
+        'dark-surface-container': '#181A20',
+        'dark-surface-container-high': '#1E2329',
+        'dark-on-surface': '#EAECEF',
+        'dark-on-surface-variant': '#848E9C',
+        'dark-outline': '#3B424D',
+        'dark-outline-variant': '#2B3139',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+
+        <!-- Brand Wordmark + Mobile Toggles Row -->
+        <div class="flex items-center justify-between gap-gutter-sm min-w-0">
+          <a href="#" class="inline-flex items-center gap-gutter-sm min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded-sm">
+            <span class="w-8 h-8 rounded bg-light-primary-container dark:bg-dark-primary-container border border-teal-accent flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary">candlestick_chart</span>
+            </span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tracking-tight shrink-0">
+              <span class="font-normal text-light-on-surface dark:text-dark-on-surface">Crypto</span><span class="font-semibold text-light-primary dark:text-teal-accent">Current</span>
+            </span>
+          </a>
+
+          <!-- Mobile Toggles -->
+          <div class="flex md:hidden items-center gap-gutter-xs shrink-0">
+            <div data-component-id="toggle-label-mobile" data-component-type="toggle" data-component-variant="with-label" role="group" aria-label="Display currency" class="inline-flex items-center p-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <button type="button" data-currency-btn="USD" aria-pressed="true" class="px-2.5 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">USD</span>
+              </button>
+              <button type="button" data-currency-btn="PKR" aria-pressed="false" class="px-2.5 py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">PKR</span>
+              </button>
+            </div>
+            <button type="button" data-theme-toggle role="switch" aria-checked="true" aria-label="Toggle dark or light theme" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-teal-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-teal-accent" data-theme-icon aria-hidden="true">dark_mode</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="w-full md:max-w-md lg:max-w-lg">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="coin-search-input" type="search" aria-label="Search coins by name or symbol" placeholder="Search coin or ticker (e.g. BTC, SOL, XRP)..." class="w-full pl-10 pr-10 py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-teal-accent focus:ring-1 focus:ring-teal-accent transition-colors duration-state-change ease-state-change">
+            <button type="button" id="clear-search-btn" aria-label="Clear search" class="hidden absolute right-2.5 items-center justify-center w-6 h-6 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-teal-accent">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Desktop Currency & Theme Toggles -->
+        <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: toggle-label -->
+          <div data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" role="group" aria-label="Display currency" class="inline-flex items-center p-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" data-currency-btn="USD" aria-pressed="true" class="px-gutter-md py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span data-design-text-token="label-md" class="font-label text-label-md">USD</span>
+            </button>
+            <button type="button" data-currency-btn="PKR" aria-pressed="false" class="px-gutter-md py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span data-design-text-token="label-md" class="font-label text-label-md">PKR</span>
+            </button>
+          </div>
+
+          <!-- COMPONENT: toggle-standard -->
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" data-theme-toggle role="switch" aria-checked="true" aria-label="Toggle dark or light theme" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-teal-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-teal-accent" data-theme-icon aria-hidden="true">dark_mode</span>
+            <span data-design-text-token="label-md" data-theme-label class="font-label text-label-md">Dark</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Cached / Rate-Limit Status Banner -->
+      <!-- COMPONENT: banner-warning -->
+      <div role="region" aria-label="Cached data notice" data-component-id="banner-warning" data-component-type="banner" data-component-variant="warning" class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-warning-container border border-warning/40 text-on-warning-container">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-warning shrink-0" aria-hidden="true">schedule</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">Rate limited, showing cached data from 3 min ago</p>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning shrink-0">USD/PKR 278.45</span>
+      </div>
+
+      <!-- Filter Chips & Sort Controls -->
+      <section aria-label="Market filters and sorting" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter coins">
+          <!-- COMPONENT: chip-filter-selected -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-filter="all" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-teal-accent font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+            <span data-design-text-token="label-md">All</span>
+          </button>
+
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-filter="watchlist" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+            <span class="material-symbols-outlined text-body-md text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span data-design-text-token="label-md">Watchlist</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="gainers" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+            <span data-design-text-token="label-md">Gainers</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="losers" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+            <span data-design-text-token="label-md">Losers</span>
+          </button>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="flex items-center gap-gutter-sm self-start sm:self-auto">
+          <label for="sort-select" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+            <span data-design-text-token="label-md">Sort by</span>
+          </label>
+          <div class="relative">
+            <select id="sort-select" aria-label="Sort coins by" class="appearance-none pl-3 pr-9 py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-label-md font-label text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-teal-accent focus:ring-1 focus:ring-teal-accent cursor-pointer">
+              <option value="market_cap">Market Cap</option>
+              <option value="price">Price</option>
+              <option value="change_24h">24h Change</option>
+            </select>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">expand_more</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top 20 Coins Market Table -->
+      <section aria-label="Top 20 cryptocurrencies">
+        <!-- COMPONENT: table-interactive -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <table class="w-full min-w-[760px] border-collapse text-left">
+            <thead class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="py-3 pl-4 pr-2 w-10 font-label text-label-md">
+                  <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Watchlist</span>
+                </th>
+                <th scope="col" class="py-3 px-3 w-12 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                  <span data-design-text-token="label-md">#</span>
+                </th>
+                <th scope="col" class="py-3 px-3 text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                  <span data-design-text-token="label-md">Coin</span>
+                </th>
+                <th scope="col" class="py-3 px-3 text-right text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                  <span data-design-text-token="label-md">Price</span>
+                </th>
+                <th scope="col" class="py-3 px-3 text-right text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                  <span data-design-text-token="label-md">24h %</span>
+                </th>
+                <th scope="col" class="py-3 px-3 text-right text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                  <span data-design-text-token="label-md">Market Cap</span>
+                </th>
+                <th scope="col" class="py-3 pl-3 pr-4 text-right text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                  <span data-design-text-token="label-md">7d Trend</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="coins-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <!-- Populated by inline script -->
+            </tbody>
+          </table>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="hidden py-12 px-gutter-lg text-center flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search_off</span>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">No matching assets</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Try clearing your search or switching back to the All filter.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var PKR_RATE = 278.45;
+      var state = {
+        currency: 'USD',
+        filter: 'all',
+        sort: 'market_cap',
+        search: ''
+      };
+
+      var coins = [
+        { rank: 1,  name: 'Bitcoin',       symbol: 'BTC',  priceUsd: 96420.50, change24h:  2.84, marketCapUsd: 1910200000000, starred: true,  badge: '₿', brandBg: '#F7931A', brandFg: '#FFFFFF', spark: [91200, 92400, 91850, 93600, 94100, 95200, 96420] },
+        { rank: 2,  name: 'Ethereum',      symbol: 'ETH',  priceUsd:  3418.75, change24h:  1.92, marketCapUsd:  411800000000, starred: true,  badge: 'Ξ', brandBg: '#627EEA', brandFg: '#FFFFFF', spark: [3260, 3295, 3240, 3310, 3355, 3380, 3418] },
+        { rank: 3,  name: 'Tether',        symbol: 'USDT', priceUsd:     1.00, change24h:  0.02, marketCapUsd:  138400000000, starred: false, badge: '₮', brandBg: '#26A17B', brandFg: '#FFFFFF', spark: [1.00, 1.00, 0.999, 1.00, 1.001, 1.00, 1.00] },
+        { rank: 4,  name: 'XRP',           symbol: 'XRP',  priceUsd:     2.41, change24h:  5.67, marketCapUsd:  137900000000, starred: false, badge: 'X', brandBg: '#008CFF', brandFg: '#FFFFFF', spark: [2.12, 2.18, 2.15, 2.24, 2.29, 2.35, 2.41] },
+        { rank: 5,  name: 'BNB',           symbol: 'BNB',  priceUsd:   684.20, change24h: -0.74, marketCapUsd:   98600000000, starred: false, badge: 'B', brandBg: '#F3BA2F', brandFg: '#0B1F33', spark: [698, 694, 691, 695, 689, 687, 684] },
+        { rank: 6,  name: 'Solana',        symbol: 'SOL',  priceUsd:   214.65, change24h:  4.38, marketCapUsd:  102400000000, starred: true,  badge: 'S', brandBg: '#9945FF', brandFg: '#FFFFFF', spark: [196, 201, 198, 205, 209, 211, 214] },
+        { rank: 7,  name: 'USD Coin',      symbol: 'USDC', priceUsd:     1.00, change24h: -0.01, marketCapUsd:   42800000000, starred: false, badge: '$', brandBg: '#2775CA', brandFg: '#FFFFFF', spark: [1.00, 1.00, 1.00, 1.00, 0.999, 1.00, 1.00] },
+        { rank: 8,  name: 'Dogecoin',      symbol: 'DOGE', priceUsd:    0.382, change24h: -3.15, marketCapUsd:   56200000000, starred: false, badge: 'Ð', brandBg: '#C2A633', brandFg: '#0B1F33', spark: [0.412, 0.408, 0.399, 0.402, 0.391, 0.386, 0.382] },
+        { rank: 9,  name: 'Cardano',       symbol: 'ADA',  priceUsd:    0.945, change24h:  3.12, marketCapUsd:   33200000000, starred: false, badge: '₳', brandBg: '#0033AD', brandFg: '#FFFFFF', spark: [0.87, 0.89, 0.88, 0.91, 0.92, 0.93, 0.945] },
+        { rank: 10, name: 'TRON',          symbol: 'TRX',  priceUsd:    0.258, change24h:  1.18, marketCapUsd:   22300000000, starred: false, badge: 'T', brandBg: '#EF0027', brandFg: '#FFFFFF', spark: [0.246, 0.249, 0.251, 0.250, 0.254, 0.256, 0.258] },
+        { rank: 11, name: 'Avalanche',     symbol: 'AVAX', priceUsd:    41.80, change24h: -2.41, marketCapUsd:   17100000000, starred: false, badge: 'A', brandBg: '#E84142', brandFg: '#FFFFFF', spark: [44.9, 44.1, 43.6, 43.8, 42.9, 42.2, 41.8] },
+        { rank: 12, name: 'Chainlink',     symbol: 'LINK', priceUsd:    23.64, change24h:  6.14, marketCapUsd:   14850000000, starred: true,  badge: 'L', brandBg: '#375BD2', brandFg: '#FFFFFF', spark: [20.8, 21.3, 21.7, 22.1, 22.8, 23.2, 23.64] },
+        { rank: 13, name: 'Toncoin',       symbol: 'TON',  priceUsd:     5.72, change24h: -1.38, marketCapUsd:   14500000000, starred: false, badge: 'T', brandBg: '#0098EA', brandFg: '#FFFFFF', spark: [5.95, 5.91, 5.88, 5.84, 5.79, 5.75, 5.72] },
+        { rank: 14, name: 'Sui',           symbol: 'SUI',  priceUsd:     4.18, change24h:  7.45, marketCapUsd:   12100000000, starred: false, badge: 'S', brandBg: '#4DA2FF', brandFg: '#0B1F33', spark: [3.62, 3.74, 3.79, 3.88, 3.95, 4.06, 4.18] },
+        { rank: 15, name: 'Stellar',       symbol: 'XLM',  priceUsd:    0.415, change24h:  2.09, marketCapUsd:   12600000000, starred: false, badge: 'X', brandBg: '#14B6E7', brandFg: '#0B1F33', spark: [0.391, 0.395, 0.398, 0.402, 0.407, 0.411, 0.415] },
+        { rank: 16, name: 'Polkadot',      symbol: 'DOT',  priceUsd:     7.42, change24h: -1.95, marketCapUsd:   11300000000, starred: false, badge: 'P', brandBg: '#E6007A', brandFg: '#FFFFFF', spark: [7.88, 7.79, 7.72, 7.65, 7.58, 7.49, 7.42] },
+        { rank: 17, name: 'Bitcoin Cash',  symbol: 'BCH',  priceUsd:   462.30, change24h:  0.86, marketCapUsd:    9150000000, starred: false, badge: 'B', brandBg: '#0AC18E', brandFg: '#0B1F33', spark: [449, 451, 454, 456, 458, 460, 462] },
+        { rank: 18, name: 'Litecoin',      symbol: 'LTC',  priceUsd:   108.90, change24h: -0.62, marketCapUsd:    8210000000, starred: false, badge: 'Ł', brandBg: '#345D9D', brandFg: '#FFFFFF', spark: [111.4, 110.8, 110.2, 109.9, 109.5, 109.1, 108.9] },
+        { rank: 19, name: 'Uniswap',       symbol: 'UNI',  priceUsd:    14.25, change24h:  3.48, marketCapUsd:    8550000000, starred: false, badge: 'U', brandBg: '#FF007A', brandFg: '#FFFFFF', spark: [13.1, 13.3, 13.5, 13.7, 13.9, 14.1, 14.25] },
+        { rank: 20, name: 'NEAR Protocol', symbol: 'NEAR', priceUsd:     5.64, change24h: -2.84, marketCapUsd:    6870000000, starred: false, badge: 'N', brandBg: '#00EC97', brandFg: '#0B1F33', spark: [6.05, 5.98, 5.91, 5.85, 5.78, 5.71, 5.64] }
+      ];
+
+      function formatPrice(usdVal) {
+        var val = state.currency === 'PKR' ? usdVal * PKR_RATE : usdVal;
+        var prefix = state.currency === 'PKR' ? 'Rs ' : '$';
+        if (val >= 1000) {
+          return prefix + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        } else if (val >= 1) {
+          return prefix + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        } else {
+          return prefix + val.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+        }
+      }
+
+      function formatMarketCap(usdCap) {
+        var val = state.currency === 'PKR' ? usdCap * PKR_RATE : usdCap;
+        var prefix = state.currency === 'PKR' ? 'Rs ' : '$';
+        if (val >= 1e12) return prefix + (val / 1e12).toFixed(2) + 'T';
+        if (val >= 1e9)  return prefix + (val / 1e9).toFixed(2) + 'B';
+        return prefix + (val / 1e6).toFixed(2) + 'M';
+      }
+
+      function buildSparklineSvg(points, isPositive) {
+        var w = 96;
+        var h = 28;
+        var pad = 3;
+        var min = Math.min.apply(null, points);
+        var max = Math.max.apply(null, points);
+        var range = max - min || 1;
+        var coords = points.map(function (pt, idx) {
+          var x = pad + (idx / (points.length - 1)) * (w - pad * 2);
+          var y = (h - pad) - ((pt - min) / range) * (h - pad * 2);
+          return x.toFixed(1) + ',' + y.toFixed(1);
+        }).join(' ');
+        var stroke = isPositive ? '#10B981' : '#F43F5E';
+        return '<svg width="96" height="28" viewBox="0 0 96 28" class="inline-block" aria-hidden="true">' +
+          '<polyline fill="none" stroke="' + stroke + '" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" points="' + coords + '" />' +
+          '</svg>';
+      }
+
+      function renderTable() {
+        var tbody = document.getElementById('coins-tbody');
+        var emptyState = document.getElementById('empty-state');
+        var q = state.search.trim().toLowerCase();
+
+        var list = coins.filter(function (c) {
+          if (state.filter === 'watchlist' && !c.starred) return false;
+          if (state.filter === 'gainers' && c.change24h <= 0) return false;
+          if (state.filter === 'losers' && c.change24h >= 0) return false;
+          if (q && c.name.toLowerCase().indexOf(q) === -1 && c.symbol.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        list.sort(function (a, b) {
+          if (state.sort === 'price') return b.priceUsd - a.priceUsd;
+          if (state.sort === 'change_24h') return b.change24h - a.change24h;
+          return b.marketCapUsd - a.marketCapUsd;
+        });
+
+        if (list.length === 0) {
+          tbody.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+
+        tbody.innerHTML = list.map(function (c) {
+          var isGain = c.change24h >= 0;
+          var changeText = (isGain ? '+' : '') + c.change24h.toFixed(2) + '%';
+          var badgeClass = isGain ? 'bg-gain-container text-on-gain-container' : 'bg-loss-container text-on-loss-container';
+          var starColor = c.starred ? 'text-warning' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-warning';
+          var starFill = c.starred ? "style=\"font-variation-settings: 'FILL' 1;\"" : '';
+
+          return '<tr class="hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">' +
+            '<td class="py-3 pl-4 pr-2">' +
+              '<button type="button" data-star-symbol="' + c.symbol + '" aria-label="Toggle ' + c.name + ' watchlist" aria-pressed="' + (c.starred ? 'true' : 'false') + '" class="inline-flex items-center justify-center w-7 h-7 rounded ' + starColor + ' transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">' +
+                '<span class="material-symbols-outlined text-title-md" ' + starFill + '>star</span>' +
+              '</button>' +
+            '</td>' +
+            '<td class="py-3 px-3 font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">' +
+              '<span data-design-text-token="mono-sm">' + c.rank + '</span>' +
+            '</td>' +
+            '<td class="py-3 px-3">' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<svg width="28" height="28" viewBox="0 0 28 28" class="w-7 h-7 shrink-0" aria-hidden="true">' +
+                  '<circle cx="14" cy="14" r="14" fill="' + c.brandBg + '" />' +
+                  '<text x="14" y="18.5" text-anchor="middle" fill="' + c.brandFg + '" font-family="Mulish, sans-serif" font-size="13" font-weight="700">' + c.badge + '</text>' +
+                '</svg>' +
+                '<div class="flex items-baseline gap-gutter-xs whitespace-nowrap">' +
+                  '<span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">' + c.name + '</span>' +
+                  '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">' + c.symbol + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">' +
+              '<span data-design-text-token="mono-md">' + formatPrice(c.priceUsd) + '</span>' +
+            '</td>' +
+            '<td class="py-3 px-3 text-right font-mono text-mono-sm tabular-nums">' +
+              '<span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-full ' + badgeClass + '">' + changeText + '</span>' +
+            '</td>' +
+            '<td class="py-3 px-3 text-right font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">' +
+              '<span data-design-text-token="mono-md">' + formatMarketCap(c.marketCapUsd) + '</span>' +
+            '</td>' +
+            '<td class="py-3 pl-3 pr-4 text-right">' +
+              buildSparklineSvg(c.spark, isGain) +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      // Event Delegation for Star Toggles
+      document.getElementById('coins-tbody').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-star-symbol]');
+        if (!btn) return;
+        var sym = btn.getAttribute('data-star-symbol');
+        for (var i = 0; i < coins.length; i++) {
+          if (coins[i].symbol === sym) {
+            coins[i].starred = !coins[i].starred;
+            break;
+          }
+        }
+        renderTable();
+      });
+
+      // Search Input
+      var searchInput = document.getElementById('coin-search-input');
+      var clearBtn = document.getElementById('clear-search-btn');
+      searchInput.addEventListener('input', function () {
+        state.search = searchInput.value;
+        if (state.search.length > 0) {
+          clearBtn.classList.remove('hidden');
+          clearBtn.classList.add('inline-flex');
+        } else {
+          clearBtn.classList.add('hidden');
+          clearBtn.classList.remove('inline-flex');
+        }
+        renderTable();
+      });
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        state.search = '';
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('inline-flex');
+        renderTable();
+      });
+
+      // Filter Chips
+      var activeChipClasses = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-teal-accent font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent';
+      var inactiveChipClasses = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent';
+
+      var filterButtons = document.querySelectorAll('[data-filter]');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.filter = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (other) {
+            var isSelected = other === btn;
+            other.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            other.className = isSelected ? activeChipClasses : inactiveChipClasses;
+          });
+          renderTable();
+        });
+      });
+
+      // Sort Dropdown
+      document.getElementById('sort-select').addEventListener('change', function (e) {
+        state.sort = e.target.value;
+        renderTable();
+      });
+
+      // Currency Toggle (USD / PKR)
+      var activeCurrClasses = 'px-gutter-md py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent';
+      var inactiveCurrClasses = 'px-gutter-md py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent';
+
+      var currencyButtons = document.querySelectorAll('[data-currency-btn]');
+      currencyButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.currency = btn.getAttribute('data-currency-btn');
+          currencyButtons.forEach(function (other) {
+            var isSelected = other.getAttribute('data-currency-btn') === state.currency;
+            other.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            other.className = isSelected ? activeCurrClasses : inactiveCurrClasses;
+          });
+          renderTable();
+        });
+      });
+
+      // Dark / Light Theme Toggle
+      var themeToggles = document.querySelectorAll('[data-theme-toggle]');
+      themeToggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          themeToggles.forEach(function (t) {
+            t.setAttribute('aria-checked', isDark ? 'true' : 'false');
+            var icon = t.querySelector('[data-theme-icon]');
+            var label = t.querySelector('[data-theme-label]');
+            if (icon) icon.textContent = isDark ? 'dark_mode' : 'light_mode';
+            if (label) label.textContent = isDark ? 'Dark' : 'Light';
+          });
+        });
+      });
+
+      // Initial render
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>
