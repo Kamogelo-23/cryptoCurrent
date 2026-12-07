@@ -17,6 +17,12 @@ $env:PORT = "8080"
 python src/server.py
 ```
 
+## Deploy to Vercel
+
+The root `app.py` exposes the same standard-library server as a WSGI application for Vercel's Python runtime. To deploy, import `Kamogelo-23/cryptoCurrent` from the Vercel dashboard and deploy from the `main` branch. No build command, environment variables, or third-party Python packages are required.
+
+Vercel functions are serverless, so the in-memory API cache is temporary and may be separate between function instances. Browser-local paper trades remain stored in each visitor's browser.
+
 ## Features
 
 - Live top-100 market snapshot from CoinGecko, with CoinPaprika as the no-key market fallback.
@@ -68,9 +74,9 @@ API availability and rate limits are controlled by the public providers. On a fi
 ## Notes and limits
 
 - Prices and conversion rates are informational and may be delayed or rate limited.
-- The server cache is process-local; a server restart clears it. Market and FX snapshots are additionally retained in the current browser.
+- The server cache is process-local; a server restart or a different Vercel function instance may not share it. Market and FX snapshots are additionally retained in the current browser.
 - Paper-trading data is local to one browser profile and is not synced or backed up. Clearing browser storage removes it.
-- The supplied brief requests a public GitHub repository and Vercel deployment. This implementation is intentionally runnable with Python's standard library because Node.js is unavailable in the current workspace; Vercel deployment and repository publication require an account/repository and a deployment target that supports this Python server.
+- Vercel deployment requires importing the GitHub repository into a Vercel account.
 
 ## Attribution
 
